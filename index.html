@@ -1,159 +1,267 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Growth Partner | Custom Offer Posters & Marketing</title>
-    <script src="https://tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        @import url('https://googleapis.com');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #090d16;
-            color: #f8fafc;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .poster-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .poster-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 25px -5px rgba(56, 189, 248, 0.15);
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monil Prajapati | Digital Growth & Web Systems — Nadiad & Anand</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #162033;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --accent: #8b5cf6;
+    --green: #10b981;
+    --gold: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; padding-bottom: 84px; }
+
+  .glow-top { position: fixed; top: -180px; left: 50%; transform: translateX(-50%); width: 680px; height: 380px; background: radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(139,92,246,0.08) 45%, transparent 70%); pointer-events: none; z-index: 0; }
+
+  nav { position: sticky; top: 0; z-index: 50; background: rgba(7, 11, 20, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 14px 20px; }
+  .nav-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--green)); box-shadow: 0 0 12px var(--primary); }
+  .nav-cta { background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; transition: 0.2s; }
+  .nav-cta:hover { background: var(--primary); color: #fff; }
+
+  .hero { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 48px 20px 36px; text-align: center; }
+  .status-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  .pulse { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); } 70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+  .hero h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.18; letter-spacing: -0.8px; margin-bottom: 14px; }
+  .gradient-text { background: linear-gradient(135deg, #60a5fa, #c084fc, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: 15px; color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; text-decoration: none; padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 700; box-shadow: 0 8px 24px rgba(22,163,74,0.35); transition: transform 0.2s; }
+  .btn-wa:hover { transform: translateY(-2px); }
+  .btn-sec { background: var(--surface); border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: 0.2s; }
+  .btn-sec:hover { border-color: #64748b; }
+
+  .stats { max-width: 960px; margin: 10px auto 34px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 800; color: #fff; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .section { max-width: 1040px; margin: 0 auto 44px; padding: 0 20px; position: relative; z-index: 1; }
+  .sec-head { margin-bottom: 20px; }
+  .sec-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #60a5fa; margin-bottom: 4px; }
+  .sec-title { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .work-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s; }
+  .work-card:hover { transform: translateY(-4px); border-color: rgba(96,165,250,0.5); }
+  .work-banner { padding: 20px; background: linear-gradient(135deg, #1e293b, #0f172a); border-bottom: 1px solid var(--border); position: relative; }
+  .live-badge { position: absolute; top: 14px; right: 14px; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .work-cat { font-size: 11px; font-weight: 700; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.8px; }
+  .work-banner h3 { font-size: 19px; font-weight: 800; margin-top: 6px; }
+  .work-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .work-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; }
+  .feat-list { list-style: none; margin-bottom: 18px; }
+  .feat-list li { font-size: 12.5px; color: #cbd5e1; margin-bottom: 6px; display: flex; align-items: center; gap: 7px; }
+  .feat-list li span { color: var(--green); font-weight: 800; }
+  .btn-live { display: block; text-align: center; background: linear-gradient(135deg, var(--primary), #2563eb); color: #fff; text-decoration: none; padding: 11px; border-radius: 10px; font-size: 13.5px; font-weight: 700; transition: 0.2s; }
+  .btn-live:hover { opacity: 0.92; }
+
+  .sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .sys-card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+  .sys-tag { display: inline-block; background: rgba(139,92,246,0.16); border: 1px solid rgba(139,92,246,0.4); color: #c4b5fd; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+  .sys-card h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .sys-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  .btn-req { display: inline-block; background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 9px; font-size: 13px; font-weight: 600; }
+  .btn-req:hover { background: rgba(255,255,255,0.15); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .step-num { width: 28px; height: 28px; border-radius: 8px; background: rgba(59,130,246,0.2); color: #60a5fa; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step p { font-size: 12.5px; color: var(--muted); }
+
+  .trust-banner { background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(59,130,246,0.12)); border: 1px solid rgba(16,185,129,0.3); border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .trust-banner h4 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .trust-banner p { font-size: 13px; color: #cbd5e1; }
+
+  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(15,23,42,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 12px 20px; }
+  .sticky-inner { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .sticky-txt strong { font-size: 14px; display: block; }
+  .sticky-txt span { font-size: 11.5px; color: var(--muted); }
+  .sticky-btn { background: var(--green); color: #052e16; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+</style>
 </head>
-<body class="antialiased selection:bg-sky-500 selection:text-white">
+<body>
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center font-extrabold text-xl text-white">
-                    DG
-                </div>
-                <span class="font-bold text-xl tracking-tight text-white">Digital Growth <span class="text-sky-400">Partner</span></span>
-            </div>
+<div class="glow-top"></div>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#posters" class="hover:text-sky-400 transition">12 Offer Posters</a>
-                <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-crown"></i> FOREVER Live Portal
-                </a>
-            </nav>
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-dot"></span> Monil Prajapati</div>
+    <a class="nav-cta" href="https://api.whatsapp.com/send?phone=918154907746&text=Namaste%20Monil!%20I%20visited%20your%20portfolio%20and%20want%20a%20Free%20Demo." target="_blank">Book Free Demo</a>
+  </div>
+</nav>
 
-            <!-- WhatsApp Button 1 (Header) -->
-            <a href="https://wa.me." 
-               target="_blank" 
-               rel="noopener noreferrer"
-               class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold px-5 py-2.5 rounded-full text-sm flex items-center gap-2 transition shadow-lg shadow-emerald-500/20">
-                <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span>WhatsApp Now</span>
-            </a>
-        </div>
-    </header>
+<section class="hero">
+  <div class="status-pill"><span class="pulse"></span> Available for Nadiad, Anand &amp; VV Nagar Businesses</div>
+  <h1>We Build <span class="gradient-text">High-Converting Web Catalogs</span> &amp; WhatsApp Lead Engines</h1>
+  <p>Stop losing customers to slow PDFs and unreturned inquiries. We build fast mobile ordering/catalog portals and targeted local Meta ad systems that send ready-to-buy customers straight to your WhatsApp.</p>
+  <div class="hero-actions">
+    <a class="btn-wa" href="https://api.whatsapp.com/send?phone=918154907746&text=Namaste%20Monil!%20Please%20create%20a%20Free%20Custom%20Demo%20for%20my%20business." target="_blank">Get Free Custom Demo on WhatsApp</a>
+    <a class="btn-sec" href="#projects">Explore Live Projects ↓</a>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span class="inline-block py-1.5 px-4 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-bold uppercase tracking-wider mb-6">
-                High-Converting Brand Designs
-            </span>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-                Apne Business Ko Grow Karein <br class="hidden sm:block">
-                <span class="gradient-text">12 Custom Offer Posters</span> Ke Saath
-            </h1>
-            <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg mb-10">
-                Attractive, scroll-stopping, aur sales-focused custom promotional posters jo aapke customers ka dhyan turant kheenchein aur aapki sales badhayein.
-            </p>
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-num">24 Hours</div>
+    <div class="stat-label">Custom Portal Delivery</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">0 App</div>
+    <div class="stat-label">1-Tap Mobile Browser Flow</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">5,190+</div>
+    <div class="stat-label">Local Reach Generated</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Direct WhatsApp Ownership</div>
+  </div>
+</div>
 
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <!-- WhatsApp Button 2 (Hero CTA) -->
-                <a href="https://wa.me." 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold px-8 py-4 rounded-xl text-base flex items-center justify-center gap-3 transition shadow-xl shadow-emerald-500/25">
-                    <i class="fa-brands fa-whatsapp text-2xl"></i>
-                    <span>Order Posters on WhatsApp</span>
-                </a>
+<section class="section" id="projects">
+  <div class="sec-head">
+    <div class="sec-kicker">Interactive Live Builds</div>
+    <div class="sec-title">Test Our Live Client &amp; Industry Portals</div>
+  </div>
+  <div class="work-grid">
+    <div class="work-card">
+      <div class="work-banner">
+        <span class="live-badge">● LIVE DEMO</span>
+        <div class="work-cat">Interior Studios &amp; Furniture</div>
+        <h3>Aura Living &amp; Turnkey Interiors</h3>
+      </div>
+      <div class="work-body">
+        <p>Built for showrooms &amp; architects to showcase sofas, bedroom sets, and turnkey NRI packages without sending 50+ photos manually.</p>
+        <ul class="feat-list">
+          <li><span>✓</span> Category-wise interactive design filter</li>
+          <li><span>✓</span> Multi-item selection cart for buyers</li>
+          <li><span>✓</span> 1-Tap WhatsApp quote &amp; site-visit form</li>
+        </ul>
+        <a class="btn-live" href="https://jolly-leaf-a296.monilprajapati87.workers.dev/" target="_blank">Launch Live Catalog ↗</a>
+      </div>
+    </div>
 
-                <!-- FOREVER Live Link Button -->
-                <a href="https://github.io" 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold px-8 py-4 rounded-xl text-base flex items-center justify-center gap-2.5 transition">
-                    <i class="fa-solid fa-globe text-sky-400"></i>
-                    <span>FOREVER Live Link</span>
-                </a>
-            </div>
-        </div>
-    </section>
+    <div class="work-card">
+      <div class="work-banner">
+        <span class="live-badge">● LIVE CLIENT</span>
+        <div class="work-cat">Cafes &amp; Fine-Dine Restaurants</div>
+        <h3>All Season Cafe &amp; Restaurant</h3>
+      </div>
+      <div class="work-body">
+        <p>Complete table-wise QR digital menu system with Jain/Swaminarayan preferences, instant UPI payment, and kitchen routing.</p>
+        <ul class="feat-list">
+          <li><span>✓</span> Table-wise QR auto-detection (Table 01–06)</li>
+          <li><span>✓</span> Direct PhonePe / GPay UPI checkout</li>
+          <li><span>✓</span> Separate Counter &amp; Kitchen WhatsApp alerts</li>
+        </ul>
+        <a class="btn-live" href="https://lively-sky-3f01.monilprajapati87.workers.dev/?table=01" target="_blank">Launch Live QR Menu ↗</a>
+      </div>
+    </div>
 
-    <!-- 12 Custom Offer Posters Grid -->
-    <section id="posters" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">12 Custom Offer Posters Pack</h2>
-                <p class="text-slate-400 max-w-xl mx-auto">Har occasion aur marketing campaign ke liye specially designed high-resolution posters.</p>
-            </div>
+    <div class="work-card">
+      <div class="work-banner">
+        <span class="live-badge">● LIVE DEMO</span>
+        <div class="work-cat">Coaching &amp; Educational Institutes</div>
+        <h3>Edutech Academy Nadiad</h3>
+      </div>
+      <div class="work-body">
+        <p>Mobile admission &amp; course discovery portal enabling parents to filter Std 6–12 &amp; NEET/JEE batches and book free demo classes.</p>
+        <ul class="feat-list">
+          <li><span>✓</span> Batch &amp; medium filter (English / Gujarati)</li>
+          <li><span>✓</span> 1-Click Free Demo Class WhatsApp booking</li>
+          <li><span>✓</span> Instant Google Maps &amp; call integration</li>
+        </ul>
+        <a class="btn-live" href="https://edutech-academy-nadiad.monilprajapati87.workers.dev/" target="_blank">Launch Live Portal ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Poster 1 -->
-                <div class="poster-card bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-square rounded-xl bg-gradient-to-br from-rose-500 to-orange-600 p-6 flex flex-col justify-between mb-4">
-                            <span class="bg-black/30 text-white text-xs font-bold px-3 py-1 rounded-full w-fit">POSTER #01</span>
-                            <div>
-                                <p class="text-white/90 text-xs font-bold uppercase tracking-wider">Limited Time</p>
-                                <h3 class="text-2xl font-black text-white leading-tight mt-1">MEGA FLASH SALE</h3>
-                            </div>
-                        </div>
-                        <h4 class="font-bold text-lg text-white">Flash Sale Offer Poster</h4>
-                        <p class="text-slate-400 text-sm mt-1">Urgency create karne aur instant orders lane ke liye best design.</p>
-                    </div>
-                </div>
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-kicker">Core Growth Stack</div>
+    <div class="sec-title">Two Systems Designed to Increase Daily Sales</div>
+  </div>
+  <div class="sys-grid">
+    <div class="sys-card">
+      <span class="sys-tag">SYSTEM 01 • ONE-TIME SETUP</span>
+      <h3>Custom Mobile Catalog / QR Ordering Portal</h3>
+      <p>We engineer a custom, lightning-fast web portal branded with your logo, products, and prices—hosted on global edge servers with zero yearly renewal fees.</p>
+      <a class="btn-req" href="https://api.whatsapp.com/send?phone=918154907746&text=Namaste%20Monil!%20I%20want%20a%20Free%20Sample%20of%20System%2001%20(Mobile%20Catalog%20Portal)." target="_blank">Request Free Sample →</a>
+    </div>
 
-                <!-- Poster 2 -->
-                <div class="poster-card bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-square rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 p-6 flex flex-col justify-between mb-4">
-                            <span class="bg-black/30 text-white text-xs font-bold px-3 py-1 rounded-full w-fit">POSTER #02</span>
-                            <div>
-                                <p class="text-slate-950/80 text-xs font-bold uppercase tracking-wider">Celebration Special</p>
-                                <h3 class="text-2xl font-black text-slate-950 leading-tight mt-1">FESTIVE DHAMAKA</h3>
-                            </div>
-                        </div>
-                        <h4 class="font-bold text-lg text-white">Festive Season Offer</h4>
-                        <p class="text-slate-400 text-sm mt-1">Diwali, Eid, Holi aur tyoharon ke special discounts ke liye.</p>
-                    </div>
-                </div>
+    <div class="sys-card">
+      <span class="sys-tag">SYSTEM 02 • MONTHLY LEAD ENGINE</span>
+      <h3>Targeted Local Instagram &amp; Facebook Lead Ads</h3>
+      <p>We run precision local ad campaigns across Nadiad &amp; Anand targeting active buyers, homeowners, and patients—sending qualified inquiries directly to your WhatsApp.</p>
+      <a class="btn-req" href="https://api.whatsapp.com/send?phone=918154907746&text=Namaste%20Monil!%20I%20want%20to%20start%20System%2002%20(Local%20Lead%20Ads)." target="_blank">Start Lead Generation →</a>
+    </div>
+  </div>
+</section>
 
-                <!-- Poster 3 -->
-                <div class="poster-card bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-square rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 p-6 flex flex-col justify-between mb-4">
-                            <span class="bg-black/30 text-white text-xs font-bold px-3 py-1 rounded-full w-fit">POSTER #03</span>
-                            <div>
-                                <p class="text-white/90 text-xs font-bold uppercase tracking-wider">Double Value</p>
-                                <h3 class="text-2xl font-black text-white leading-tight mt-1">BUY 1 GET 1 FREE</h3>
-                            </div>
-                        </div>
-                        <h4 class="font-bold text-lg text-white">BOGO Combo Poster</h4>
-                        <p class="text-slate-400 text-sm mt-1">Stock clearance aur customer footfall badhane ke liye.</p>
-                    </div>
-                </div>
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-kicker">How We Work</div>
+    <div class="sec-title">From Demo to Live Launch in 24 Hours</div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h4>Free Custom Preview</h4>
+      <p>Share 5–10 product/menu photos and your logo—we build a working sample link first.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h4>Review &amp; Refine</h4>
+      <p>Test the link on your own phone. Approve the layout, colors, and WhatsApp flow.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h4>24-Hour Live Deployment</h4>
+      <p>We connect your business WhatsApp number, UPI/QR codes, and deliver print-ready QR cards.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <h4>Scale with Local Ads</h4>
+      <p>Optional monthly Instagram &amp; Facebook ad management to drive daily local inquiries.</p>
+    </div>
+  </div>
+</section>
 
-                <!-- Poster 4 -->
-                <div class="poster-card bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <div class="aspect-square rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 p-6 flex flex-col justify-between mb-4">
-                            <span class="bg-black/30 text-white text-xs font-bold px-3 py-1 rounded-full w-fit">POSTER #04</span>
-                            <div>
-                                <p class="text-white/90 text-xs font-bold uppercase tracking-wider">First Order Bonus</p>
-                                <h3 class="text-2xl font-black text-white leading-tight mt-1">NEW CUSTOMER OFFER</h3>
-                            </div>
-                        </div>
+<section class="section">
+  <div class="trust-banner">
+    <div>
+      <h4>Trusted by Local Businesses in Nadiad &amp; Anand</h4>
+      <p>Delivering live web catalogs, QR ordering systems, and local visibility for <strong>FOREVER Showroom (College Road, Nadiad)</strong> &amp; <strong>All Season Cafe, Nadiad</strong>.</p>
+    </div>
+    <a class="btn-wa" href="tel:+918154907746">Call +91 81549 07746</a>
+  </div>
+</section>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="sticky-txt">
+      <strong>Monil Prajapati • Web &amp; Lead Systems</strong>
+      <span>Nadiad • Anand • Vallabh Vidyanagar</span>
+    </div>
+    <a class="sticky-btn" href="https://api.whatsapp.com/send?phone=918154907746&text=Namaste%20Monil!%20I%20saw%20your%20portfolio%20and%20want%20a%20Free%20Demo." target="_blank">Get Free Demo →</a>
+  </div>
+</div>
+
+</body>
+</html>

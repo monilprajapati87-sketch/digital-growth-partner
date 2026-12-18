@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Royal Occasions & Events | Wedding, Haldi & Corporate Event Portfolio</title>
+<style>
+  :root {
+    --bg: #fffbf7;
+    --card: #ffffff;
+    --primary: #4c0519;
+    --accent: #be123c;
+    --gold: #d97706;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --wa: #16a34a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+  header { background: linear-gradient(135deg, #4c0519, #881337); color: #fff; padding: 26px 16px; text-align: center; }
+  .pill { display: inline-block; background: rgba(251,191,36,0.2); border: 1px solid #fbbf24; color: #fde68a; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; }
+  header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  header p { font-size: 13px; color: #fecdd3; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ffe4e6; position: sticky; top: 0; z-index: 10; }
+  .tab { border: 1px solid #fda4af; background: #fff; color: var(--primary); padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .grid { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(136,19,55,0.08); border: 1px solid #ffe4e6; display: flex; flex-direction: column; justify-content: space-between; }
+  .banner { height: 135px; background: linear-gradient(135deg, #ffe4e6, #fef3c7); display: flex; align-items: center; justify-content: center; font-size: 46px; position: relative; }
+  .tag { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+  .body { padding: 14px; }
+  .title { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
+  .footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #fff1f2; padding-top: 10px; }
+  .price { font-size: 14px; font-weight: 800; color: var(--gold); }
+  .btn-sel { background: var(--primary); color: #fff; border: none; padding: 8px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-sel.added { background: var(--wa); }
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; background: #4c0519; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+  .btn-wa { background: var(--wa); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 30; align-items: center; justify-content: center; padding: 16px; }
+  .modal-box { background: #fff; border-radius: 16px; width: 100%; max-width: 400px; padding: 20px; }
+  .modal-box h3 { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+  .modal-box input, .modal-box select { width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+  .actions { display: flex; gap: 8px; }
+  .btn-cancel { flex: 1; padding: 10px; border: 1px solid #d1d5db; background: #fff; border-radius: 8px; font-weight: 600; }
+  .btn-send { flex: 2; padding: 10px; border: none; background: var(--wa); color: #fff; border-radius: 8px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pill">WEDDINGS • CORPORATE • CELEBRATIONS</div>
+  <h1>Royal Occasions &amp; Events</h1>
+  <p>Bespoke Mandap Decor • Haldi/Mehendi Themes • Sound &amp; Hospitality</p>
+</header>
+
+<div class="tabs">
+  <button class="tab active" onclick="filterEv('all', this)">All Themes</button>
+  <button class="tab" onclick="filterEv('wedding', this)">Wedding &amp; Reception</button>
+  <button class="tab" onclick="filterEv('haldi', this)">Haldi &amp; Mehendi</button>
+  <button class="tab" onclick="filterEv('party', this)">Birthday &amp; Corporate</button>
+</div>
+
+<div class="grid" id="evGrid"></div>
+
+<div class="sticky">
+  <div style="font-size:13px;">Selected Themes: <strong id="cnt" style="color:#fde68a;font-size:15px;">0</strong><br><span style="font-size:11px;color:#fecdd3;">Check Date &amp; Get Instant Quote</span></div>
+  <button class="btn-wa" onclick="openM()">Check Date on WhatsApp →</button>
+</div>
+
+<div class="modal" id="evModal">
+  <div class="modal-box">
+    <h3>Check Event Date &amp; Package Quote</h3>
+    <input type="text" id="cName" placeholder="Your Name" />
+    <input type="date" id="eDate" />
+    <input type="text" id="eCity" placeholder="Venue / City (e.g., Vadodara / Nadiad)" />
+    <select id="eGuests">
+      <option value="100 - 250 Guests">100 – 250 Guests</option>
+      <option value="250 - 500 Guests">250 – 500 Guests</option>
+      <option value="500+ Guests">500+ Guests</option>
+    </select>
+    <div class="actions">
+      <button class="btn-cancel" onclick="closeM()">Cancel</button>
+      <button class="btn-send" onclick="sendWA()">Send on WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PACKAGES = [
+  { cat: 'wedding', icon: '👑', tag: 'Royal Wedding', title: 'Grand Rajwadi Mandap & Stage Setup', desc: 'Fresh floral chandelier, velvet backdrop, warm LED truss & bridal entry.', price: 'Starts ₹65,000' },
+  { cat: 'haldi', icon: '🌼', tag: 'Trending', title: 'Marigold & Pastel Haldi-Mehendi Decor', desc: 'Custom floral swing (jhula), brass urli props, seating & photobooth.', price: 'Starts ₹25,000' },
+  { cat: 'wedding', icon: '✨', tag: 'Sangeet Night', title: 'Sangeet LED Stage, DJ & Cold Pyro Entry', desc: 'Concert-grade line array sound, intelligent lights & bride-groom entry.', price: 'Starts ₹45,000' },
+  { cat: 'party', icon: '🎂', tag: 'Celebration', title: 'Theme Birthday & Baby Shower Decor', desc: '3D balloon arch, neon signage, cake pedestal & welcome board.', price: 'Starts ₹12,500' },
+  { cat: 'party', icon: '🎤', tag: 'Corporate', title: 'Corporate Gala, Conference & Award Night', desc: 'LED wall backdrop, podium branding, sound & hospitality management.', price: 'Custom Quote' },
+  { cat: 'wedding', icon: '🍽️', tag: 'Full Turnkey', title: 'Complete 2-Day Wedding Decor + Catering', desc: 'End-to-end venue decor, guest hospitality & themed food counters.', price: 'Custom Package' }
+];
+
+let picked = new Set();
+let curCat = 'all';
+
+function renderEv(cat = 'all') {
+  curCat = cat;
+  const g = document.getElementById('evGrid');
+  g.innerHTML = '';
+  PACKAGES.filter(p => cat === 'all' || p.cat === cat).forEach(p => {
+    const on = picked.has(p.title);
+    g.innerHTML += `
+      <div class="card">
+        <div>
+          <div class="banner"><span class="tag">${p.tag}</span>${p.icon}</div>
+          <div class="body">
+            <div class="title">${p.title}</div>
+            <div class="desc">${p.desc}</div>
+          </div>
+        </div>
+        <div style="padding:0 14px 14px;">
+          <div class="footer">
+            <span class="price">${p.price}</span>
+            <button class="btn-sel ${on ? 'added' : ''}" onclick="toggleEv('${p.title}')">${on ? '✓ Selected' : '+ Select'}</button>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+function filterEv(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderEv(cat);
+}
+
+function toggleEv(t) {
+  if (picked.has(t)) picked.delete(t);
+  else picked.add(t);
+  document.getElementById('cnt').innerText = picked.size;
+  renderEv(curCat);
+}
+
+function openM() { document.getElementById('evModal').style.display = 'flex'; }
+function closeM() { document.getElementById('evModal').style.display = 'none'; }
+
+function sendWA() {
+  const n = document.getElementById('cName').value.trim() || 'Client';
+  const d = document.getElementById('eDate').value || 'Flexible Date';
+  const c = document.getElementById('eCity').value.trim() || 'Vadodara';
+  const g = document.getElementById('eGuests').value;
+  const themes = picked.size ? Array.from(picked).join(', ') : 'General Event Inquiry';
+  const text = encodeURIComponent(
+    "Namaste! I viewed your Event Portfolio.\n" +
+    "*Name:* " + n + "\n" +
+    "*Event Date:* " + d + "\n" +
+    "*City/Venue:* " + c + "\n" +
+    "*Guests:* " + g + "\n" +
+    "*Selected Themes:* " + themes
+  );
+  window.location.href = "https://whatsapp.com" + text;
+  closeM();
+}
+
+renderEv();
+</script>
+</body>
+</html>
